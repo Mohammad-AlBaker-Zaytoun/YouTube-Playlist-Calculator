@@ -1,3 +1,7 @@
+// The key comes from javascript/config.js, see README.md.
+const ytApiKey = window.YT_API_KEY || "";
+const noKeyMessage =
+  "This page has no YouTube API key yet, so it cannot look up playlists. The site owner needs to add one in javascript/config.js.";
 const _0x5c83f3 = _0x26c0;
 (function (_0x2720d0, _0x1e8d1d) {
   const _0x17e334 = _0x26c0,
@@ -72,6 +76,10 @@ function end() {
 const cal = document[_0x5c83f3(0x19b)](_0x5c83f3(0x1a2));
 cal[_0x5c83f3(0x1aa)](_0x5c83f3(0x1bd), function () {
   const _0x23a15c = _0x5c83f3;
+  if (!ytApiKey) {
+    div1.textContent = noKeyMessage;
+    return;
+  }
   (cal["innerHTML"] = _0x23a15c(0x1cf)),
     fun1(),
     getval(),
@@ -1064,7 +1072,7 @@ function _0x528b() {
     "duration",
     "&pageToken=",
     "517165AYrhZs",
-    "AIzaSyDCskWpTFkgZT4CEnW-3TU8k3QZZbtoTxA",
+    ytApiKey,
     "nextPageToken",
     "https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&fields=items/contentDetails/videoId,nextPageToken,pageInfo&key=",
     "\x20Hours,\x20",

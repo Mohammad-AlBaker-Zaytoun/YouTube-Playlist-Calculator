@@ -1,3 +1,7 @@
+// The key comes from javascript/config.js, see README.md.
+const ytApiKey = window.YT_API_KEY || "";
+const noKeyMessage =
+  "This page has no YouTube API key yet, so it cannot look up playlists. The site owner needs to add one in javascript/config.js.";
 function _0x16bc() {
   const _0x4387aa = [
     "items",
@@ -15,12 +19,12 @@ function _0x16bc() {
     "getElementsByClassName",
     "duration",
     "output",
-    "https://www.googleapis.com/youtube/v3/videos?&part=contentDetails&key=AIzaSyDCskWpTFkgZT4CEnW-3TU8k3QZZbtoTxA&id=",
+    "https://www.googleapis.com/youtube/v3/videos?&part=contentDetails&key=" + ytApiKey + "&id=",
     "click",
     "\x20and\x20",
     "Please\x20fill\x20correct\x20video\x20number.",
     "createElement",
-    "AIzaSyDCskWpTFkgZT4CEnW-3TU8k3QZZbtoTxA",
+    ytApiKey,
     "<td>",
     "2303032bnRtlZ",
     "error",
@@ -121,6 +125,11 @@ function getval() {
 const cal = document["getElementById"]("getbtn");
 cal[_0x17d23d(0xec)](_0x17d23d(0xd1), function () {
   const _0x5d1f94 = _0x17d23d;
+  if (!ytApiKey) {
+    document.getElementsByClassName("error")[0].classList.add("visibleErr");
+    err.textContent = noKeyMessage;
+    return;
+  }
   (div1["innerHTML"] = ""),
     (err["innerHTML"] = ""),
     (cal[_0x5d1f94(0xfe)] = _0x5d1f94(0xf1)),
@@ -180,7 +189,7 @@ async function init() {
               _0x34b834(0xef)
             ],
           _0x22b9a1 = await fetch(
-            "https://www.googleapis.com/youtube/v3/videos?&part=contentDetails&key=AIzaSyDCskWpTFkgZT4CEnW-3TU8k3QZZbtoTxA&id=" +
+            "https://www.googleapis.com/youtube/v3/videos?&part=contentDetails&key=" + ytApiKey + "&id=" +
               _0x9b4bfe +
               "&fields=items/contentDetails/duration"
           ),
@@ -415,7 +424,7 @@ async function init() {
           let _0x27bf08 =
               _0x119e97["items"][_0x3f5b71]["contentDetails"]["videoId"],
             _0x5c5e4e = await fetch(
-              "https://www.googleapis.com/youtube/v3/videos?&part=contentDetails&key=AIzaSyDCskWpTFkgZT4CEnW-3TU8k3QZZbtoTxA&id=" +
+              "https://www.googleapis.com/youtube/v3/videos?&part=contentDetails&key=" + ytApiKey + "&id=" +
                 _0x27bf08 +
                 _0x34b834(0xf8)
             ),
@@ -533,7 +542,7 @@ async function init() {
                 _0x34b834(0xef)
               ],
             _0x1d6802 = await fetch(
-              "https://www.googleapis.com/youtube/v3/videos?&part=contentDetails&key=AIzaSyDCskWpTFkgZT4CEnW-3TU8k3QZZbtoTxA&id=" +
+              "https://www.googleapis.com/youtube/v3/videos?&part=contentDetails&key=" + ytApiKey + "&id=" +
                 _0x50dae6 +
                 _0x34b834(0xf8)
             ),
@@ -716,7 +725,7 @@ async function init() {
                 _0x34b834(0xef)
               ],
             _0x339cda = await fetch(
-              "https://www.googleapis.com/youtube/v3/videos?&part=contentDetails&key=AIzaSyDCskWpTFkgZT4CEnW-3TU8k3QZZbtoTxA&id=" +
+              "https://www.googleapis.com/youtube/v3/videos?&part=contentDetails&key=" + ytApiKey + "&id=" +
                 _0x2fb13f +
                 "&fields=items/contentDetails/duration"
             ),
