@@ -1,0 +1,103 @@
+@font-face {
+  font-family: Barlow;
+  font-weight: 400;
+  src: url(/fonts/barlow-400.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  font-weight: 500;
+  src: url(/fonts/barlow-500.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  font-weight: 600;
+  src: url(/fonts/barlow-600.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Reenie Beanie";
+  src: url(/fonts/reenie-beanie.woff2) format("woff2");
+  font-display: swap;
+}
+
+/* Metal is grey. Only tape has colour. */
+:root {
+  --plate: #c6cccd;
+  --plate-hi: #e3e7e7;
+  --plate-lo: #98a3a5;
+  --ink: #151b1d;
+  --ink-2: #394447;
+  --well: #1b2123;
+  --tape: #8c1c28;
+  --tape-2: #74141f;
+  --paper: #fafbf9;
+  --cw: clamp(400px, min(calc((100svh - 386px)*1.57), 50vw), max(680px, 41vw));
+  --gut: clamp(16px, 3.4vw, 52px);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust:100%;
+}
+body {
+  font: 400 17px/1.45 Barlow, sans-serif;
+  color: var(--ink);
+  background: var(--plate);
+  min-width: 320px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0025 .85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .55 0 0 0 0 .56 .5 0 0 0 -.12'/%3E%3C/filter%3E%3Crect width='600' height='300' filter='url(%23b)'/%3E%3C/svg%3E");
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+a {
+  color: inherit;
+}
+
+/* A real range input that only shows itself through the drawing around it. */
+.slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 9;
+}
+.skip:focus {
+  top: 12px;
+}
+[hidden] {
+  display: none!important;
+}

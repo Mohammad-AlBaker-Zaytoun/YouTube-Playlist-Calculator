@@ -1,0 +1,228 @@
+/* ---- plan ---- */
+.plan {
+  grid-column: 1/-1;
+  padding: 34px 0 64px;
+  margin-top: 22px;
+  border-top: 1.5px solid #8d999b;
+  box-shadow: inset 0 1.5px 0 #fff9;
+  outline: none;
+}
+.plan-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 32px;
+  align-items: end;
+  margin-bottom: 26px;
+}
+.plan h2 {
+  font-size: 42px;
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+#planLine {
+  grid-column: 1;
+  max-width: 58ch;
+}
+.when {
+  grid-column: 2;
+  grid-row: 1/3;
+  display: flex;
+  gap: 22px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.when label {
+  font-size: 15px;
+  font-weight: 500;
+}
+.when input {
+  display: block;
+  margin-top: 5px;
+  height: 44px;
+}
+.week {
+  display: flex;
+  gap: 2px;
+  padding: 4px 4px 7px;
+  border-radius: 6px;
+  background: var(--well);
+  box-shadow: inset 0 2px 5px #000a;
+}
+.week button {
+  width: 44px;
+  height: 38px;
+  border: 0;
+  border-radius: 3px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #434e51;
+  color: #e5eaea;
+}
+.week button[aria-pressed=true] {
+  background: linear-gradient(#f0f3f3, #cfd6d7);
+  color: var(--ink);
+  box-shadow: 0 3px 0 #7b878a;
+}
+.week :focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.plan-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  gap: 36px;
+  align-items: start;
+}
+.reels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+.day {
+  border: 0;
+  background: none;
+  padding: 8px 4px 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.25;
+  text-align: center;
+}
+.day svg {
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 6px;
+  transition: transform .35s cubic-bezier(.3, 1.3, .5, 1);
+  filter: drop-shadow(0 3px 3px #0004);
+}
+.day b {
+  display: block;
+  font-weight: 600;
+}
+.day:hover svg {
+  transform: rotate(-40deg);
+}
+.day[aria-pressed=true] {
+  background: var(--paper);
+  box-shadow: 0 2px 6px #0003;
+}
+.day.new svg {
+  animation: land .38s cubic-bezier(.3, 1.3, .5, 1) backwards;
+  animation-delay: var(--wait, 0ms);
+}
+@keyframes land {
+  from {
+    transform: translateY(-26px) rotate(80deg);
+    opacity: 0;
+  }
+}
+.card {
+  background: var(--paper);
+  border-radius: 4px;
+  padding: 22px 24px 14px;
+  box-shadow: 0 2px 0 #8a9698, 0 10px 22px #0003;
+  border-top: 9px solid var(--tape);
+  position: sticky;
+  top: 16px;
+}
+.card h3 {
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.card > p {
+  color: var(--ink-2);
+  margin: 4px 0 12px;
+}
+.card ol {
+  list-style: none;
+  padding: 0;
+  max-height: min(430px, 60svh);
+  overflow: auto;
+}
+.card li {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid #cfd6d7;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.card li small {
+  display: block;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.share {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.share button {
+  height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 5px;
+  font-weight: 600;
+  background: linear-gradient(#f3f5f5, #cfd6d7);
+  box-shadow: 0 3px 0 #7b878a;
+}
+.share button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+.all {
+  margin-top: 26px;
+}
+.all summary {
+  font-weight: 600;
+  font-size: 18px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.table-wrap {
+  background: var(--paper);
+  border-radius: 4px;
+  padding: 8px 20px;
+  box-shadow: 0 2px 0 #8a9698;
+  max-width: 860px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  text-align: right;
+  padding: 8px 6px;
+  border-bottom: 1px solid #d8dddd;
+  font-weight: 400;
+}
+th {
+  font-weight: 600;
+}
+th:nth-child(2),
+td:nth-child(2) {
+  text-align: left;
+  width: 100%;
+}
+tr.off {
+  color: #5a676a;
+}
+tr.off td:nth-child(2) {
+  text-decoration: line-through;
+}
+td a {
+  text-underline-offset: 3px;
+}
+#tableNote {
+  margin: 0 0 10px;
+  color: var(--ink-2);
+}

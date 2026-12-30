@@ -1,0 +1,370 @@
+@media (max-height:720px) and (min-width:901px) {
+  .under {
+    margin-top: 7px;
+    font-size: 16px;
+  }
+  .key {
+    height: 46px;
+  }
+  .strip {
+    padding-top: 10px;
+  }
+  .panel {
+    gap: 8px;
+  }
+}
+@media (max-width:1180px) and (min-width:901px) {
+  .top {
+    grid-template-columns: auto 1fr;
+  }
+  .shelf {
+    grid-column: 1/-1;
+    margin-top: 10px;
+  }
+  .note {
+    grid-column: 1/-1;
+  }
+  .plan-in {
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+  .hours-side {
+    margin-left: -8px;
+  }
+  .finish {
+    flex-basis: 100%;
+  }
+}
+@media (max-width:900px) {
+  :root {
+    --cw: calc(100vw - 2*var(--gut) - 20px);
+  }
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+    padding-top: 12px;
+  }
+  h1 {
+    line-height: 1.2;
+  }
+  .note {
+    grid-column: 1;
+    padding-top: 0;
+    min-height: 0;
+  }
+  .shelf .spine {
+    flex: 1;
+    min-width: 0;
+    padding: 0 8px 0 16px;
+    font-size: 13px;
+  }
+  .slot input {
+    padding: 0 12px;
+  }
+  .load {
+    padding: 0 14px;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 12px;
+  }
+  .well {
+    min-height: calc(var(--cw)*.637 + 22px);
+  }
+  .cassette,
+  .well > #spindles {
+    left: 10px;
+    top: 10px;
+  }
+  .head-block {
+    left: calc(10px + var(--cw)/2);
+    height: calc(12px + var(--cw)*.041);
+  }
+  .mark {
+    width: 36px;
+  }
+  .deck-foot {
+    padding: 0 10px 10px;
+  }
+  #ringNote:not([hidden]) + .youtube {
+    margin: 0 0 0 -11px;
+  }
+  .now {
+    padding: 8px 10px 12px;
+    gap: 12px;
+  }
+  .counter {
+    --d: min(calc((100cqw - 98px)/var(--n, 6)), 110px);
+  }
+  .under {
+    min-height: 0;
+  }
+  .panel {
+    gap: 18px;
+  }
+  .strip {
+    padding-top: 4px;
+  }
+  .plan {
+    margin-top: 0;
+  }
+  .plan-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .when {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 12px;
+  }
+  .plan-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .card {
+    position: static;
+    order: -1;
+    padding: 18px 16px 8px;
+  }
+  .plan h2 {
+    font-size: 34px;
+  }
+  .hours-side {
+    margin-left: 0;
+  }
+}
+
+/* Phones. The knob, the hours and the finish date share one block, so a turn of the knob
+   and its answer are always on the screen together. */
+@media (max-width:560px) {
+  .top {
+    row-gap: 8px;
+    padding-top: 10px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  .shelf .spine {
+    height: auto;
+    min-height: 44px;
+    padding-block: 4px;
+  }
+  main {
+    gap: 14px;
+  }
+  .now {
+    flex-wrap: wrap;
+    min-height: 60px;
+  }
+  .now-text {
+    flex: 1;
+  }
+  .run {
+    width: 88px;
+  }
+  .screen {
+    padding: 18px 16px 10px;
+  }
+  .screen p {
+    margin: 8px 0 14px;
+    font-size: 16px;
+  }
+  .panel {
+    gap: 12px;
+  }
+  .under {
+    margin-top: 8px;
+    font-size: 16px;
+    min-height: 2.7em;
+  }
+  .key {
+    height: 46px;
+    font-size: 19px;
+  }
+  .plan-in {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 16px;
+    align-items: center;
+  }
+  .knob {
+    width: clamp(124px, 38vw, 146px);
+    grid-row: 1;
+  }
+  .finish {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 15px;
+  }
+  .finish strong {
+    font-size: clamp(22px, 6.8vw, 27px);
+  }
+  .hours-side {
+    grid-column: 1/-1;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 17px;
+  }
+  .hours-side output {
+    display: inline;
+  }
+  .step {
+    margin: 0;
+    gap: 8px;
+  }
+  .step button {
+    width: 64px;
+    height: 44px;
+  }
+  .week button {
+    width: calc((100vw - 2*var(--gut) - 22px)/7);
+    max-width: 44px;
+    height: 44px;
+  }
+  .week {
+    max-width: 100%;
+  }
+  .written {
+    font-size: calc(var(--cw)*.083);
+  }
+  .printed {
+    font-size: 12px;
+  }
+  .reels {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .table-wrap {
+    padding: 4px 10px;
+  }
+}
+
+/* A phone on its side: cassette left, everything to press on the right. */
+@media (max-height:500px) and (min-width:560px) and (max-width:1000px) {
+  :root {
+    --cw: min(calc(46vw - 40px), calc((100svh - 212px)*1.57));
+  }
+  .top {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 16px;
+    align-items: end;
+    row-gap: 0;
+    padding-top: 8px;
+  }
+  h1 {
+    font-size: 20px;
+    line-height: 46px;
+  }
+  .shelf {
+    grid-column: auto;
+    margin: 0;
+  }
+  .shelf .spine {
+    flex: none;
+    padding: 0 10px 0 16px;
+  }
+  .shelf .spine span {
+    display: none;
+  }
+  .note {
+    grid-column: 1/-1;
+    padding-top: 6px;
+  }
+  main {
+    display: grid;
+    grid-template-columns: calc(var(--cw) + 20px) minmax(0, 1fr);
+    gap: 10px 18px;
+    padding-top: 6px;
+  }
+  .cassette,
+  .well > #spindles {
+    left: 10px;
+    top: 10px;
+  }
+  .head-block {
+    left: calc(10px + var(--cw)/2);
+    height: calc(12px + var(--cw)*.041);
+  }
+  .well {
+    min-height: calc(var(--cw)*.637 + 22px);
+  }
+  .now {
+    flex-wrap: wrap;
+    padding: 6px 10px 10px;
+    gap: 10px;
+    min-height: 56px;
+  }
+  .run {
+    width: 84px;
+  }
+  .now-text {
+    flex: 1;
+  }
+  .panel {
+    gap: 6px;
+    justify-content: flex-start;
+  }
+  .counter {
+    --d: min(calc((100cqw - 98px)/var(--n, 6)), 38px);
+  }
+  .under {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.25;
+    min-height: 2.5em;
+  }
+  .key {
+    height: 44px;
+    font-size: 18px;
+  }
+  .plan-in {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .knob {
+    width: 112px;
+  }
+  .hours-side {
+    width: 92px;
+    margin: 0;
+    display: block;
+    font-size: 14px;
+  }
+  .hours-side output {
+    display: block;
+    font-size: 19px;
+  }
+  .step {
+    margin-top: 6px;
+    gap: 4px;
+  }
+  .step button {
+    width: 44px;
+    height: 44px;
+  }
+  .finish {
+    flex: 1;
+    font-size: 14px;
+  }
+  .finish strong {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none!important;
+    transition: none!important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .day:hover svg {
+    transform: none;
+  }
+}

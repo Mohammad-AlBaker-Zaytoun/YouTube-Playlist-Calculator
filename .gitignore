@@ -1,2 +1,7 @@
-# Holds the YouTube API key, see README.md
-javascript/config.js
+node_modules/
+dist/
+.netlify/
+*.local
+.env
+.env.*
+!.env.example

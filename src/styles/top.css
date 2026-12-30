@@ -1,0 +1,133 @@
+/* ---- top ---- */
+.top {
+  display: grid;
+  grid-template-columns: auto minmax(320px, 1fr) auto;
+  column-gap: 36px;
+  align-items: end;
+  padding: 16px var(--gut) 0;
+}
+h1 {
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 46px;
+  white-space: nowrap;
+}
+#link-form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 6px;
+  color: var(--ink-2);
+}
+.slot {
+  display: flex;
+  height: 46px;
+  border-radius: 6px;
+  background: var(--well);
+  box-shadow: inset 0 3px 7px #000a, 0 1px 0 #fff9;
+}
+.slot input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  padding: 0 16px;
+  border-radius: 6px 0 0 6px;
+}
+.slot input::placeholder {
+  color: #a5b0b2;
+  opacity: 1;
+}
+.slot input:focus-visible {
+  outline-offset: 2px;
+}
+.load {
+  border: 0;
+  margin: 5px;
+  padding: 0 20px;
+  border-radius: 4px;
+  font-weight: 600;
+  background: linear-gradient(#f3f5f5, #cfd6d7);
+  box-shadow: 0 2px 0 #7f8b8e;
+  white-space: nowrap;
+}
+.load:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.shelf {
+  display: flex;
+  gap: 8px;
+}
+.spine {
+  height: 46px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--paper);
+  text-align: left;
+  padding: 0 16px 0 20px;
+  line-height: 1.15;
+  font-size: 14px;
+  position: relative;
+  box-shadow: 0 2px 0 #8a9698, 0 4px 8px #0003;
+  transition: transform .18s;
+}
+.spine::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  border-radius: 3px 0 0 3px;
+  background: #9ba7a9;
+}
+.spine b {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+}
+.spine span {
+  color: var(--ink-2);
+}
+.spine:hover {
+  transform: translateY(-3px);
+}
+.spine[aria-pressed=true] {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 1px #8a9698;
+}
+.spine[aria-pressed=true]::before {
+  background: var(--tape);
+}
+.note {
+  grid-column: 2/-1;
+  min-height: 31px;
+  padding-top: 7px;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.note.bad,
+#rangeNote.bad {
+  color: #7a0f1b;
+  font-weight: 600;
+}
+.note a {
+  font-weight: 500;
+}
+footer {
+  padding: 20px var(--gut) 34px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+footer p {
+  max-width: 80ch;
+}
+footer p + p {
+  margin-top: 8px;
+}
