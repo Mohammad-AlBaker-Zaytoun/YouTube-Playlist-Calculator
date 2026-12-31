@@ -2,7 +2,7 @@
 
 Paste a link to a YouTube playlist. A cassette slides into a tape deck, a counter rolls to the real length, and you see how long it takes at a faster speed and on which day you will finish.
 
-Live: https://youtube-length-calculator.netlify.app
+Live: https://playlist.zaytounsolutions.com
 
 - Reads any form of playlist link, or just the ID.
 - Speeds from 1x to 2x, and a range of videos if you do not want all of them.
